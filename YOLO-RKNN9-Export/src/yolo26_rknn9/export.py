@@ -181,7 +181,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="use the legacy nine-output names accepted by the known-good zy/TF YOLOv8 model",
     )
-    parser.add_argument("--onnx-only", default=True, action="store_true", help="create and validate ONNX without RKNN conversion")
+    # Default is RKNN conversion; pass --onnx-only to only create and validate ONNX.
+    parser.add_argument("--onnx-only", default=False, action="store_true", help="create and validate ONNX without RKNN conversion")
     parser.add_argument("--target-platform", default="rk3588", help="RKNN target platform")
     parser.add_argument("--quantize", action="store_true", help="enable RKNN calibration quantization")
     parser.add_argument(
